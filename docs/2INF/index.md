@@ -37,9 +37,8 @@ dell'indirizzo Informatico (2° anno), con il seguente programma:
   - Sequenze (`list`).
 - Diagrammi di esempio con codice _Python_ corrispondente.
 - [Esercitazioni](esercitazioni/index.md) con diagrammi a blocchi e in _Python_.
-- Pagine Web.
+- [Pagine Web](web/index.md).
   - Linguaggio _HTML_.
   - Fogli di stile _CSS_.
-  - _JavaScript_.
 - Pagine web di esempio con codice corrispondente. 
 - Proposte per le [verifiche](verifiche/index.md).
