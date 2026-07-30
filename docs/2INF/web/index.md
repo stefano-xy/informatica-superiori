@@ -38,7 +38,7 @@ Non è un linguaggio di programmazione: non si scrivono algoritmi in HTML,
 ma si _descrive_ la struttura di una pagina web.
 
 La struttura viene descritta tramite **tag**, cioè etichette speciali scritte
-fra parentesi angolari `<` e `>`. Quasi tutti i tag esistono in coppia:
+fra segni minore/maggiore `<` e `>`. Quasi tutti i tag esistono in coppia:
 un tag di apertura e un tag di chiusura.
 
 ```html
@@ -49,7 +49,7 @@ Il tag di chiusura è identico al tag di apertura, ma ha una barra `/` prima del
 Il _contenuto_ è il testo (o altri tag) che si trova tra i due.
 
 Alcuni tag non hanno contenuto e quindi non hanno un tag di chiusura.
-Si chiamano tag vuoti (_void elements_). Esempi: `<hr>`, `<br>`, `<img>`.
+Si chiamano tag vuoti (_void elements_). Esempi: `<link>`, `<hr>`, `<br>`, `<img>`.
 
 I tag possono essere **annidati**, cioè un tag può contenere altri tag al suo interno.
 In questo caso i tag devono essere chiusi nell'ordine inverso rispetto a quello in cui
@@ -64,6 +64,8 @@ poi si chiude l'interno, e solo alla fine si chiude l'esterno.
 <!-- SBAGLIATO: non si può chiudere <p> mentre <b> è ancora aperto -->
 <p>Il testo è <b>in grassetto</p></b>
 ```
+
+Notare la sintassi che permette di scrivere dei commenti: `<!-- commento -->`.
 
 I tag possono anche avere degli **attributi**, cioè informazioni aggiuntive
 scritte dentro il tag di apertura con un segno `=` e chiusi fra virgolette:
@@ -82,7 +84,7 @@ e l'attributo `alt` che ne descrive il contenuto a parole:
 Gli spazi e gli a capo nel codice HTML non influenzano il risultato visivo.
 A differenza di [Python](../codice/index.md), dove l'indentazione fa parte della sintassi del linguaggio,
 in HTML si può indentare e spaziare il codice liberamente: il browser li ignorerà.
-L'indentazione serve solo a rendere il codice più leggibile per chi lo scrive.
+L'indentazione serve solo a rendere il codice più leggibile per chi lo scrive e legge.
 
 I nomi dei tag si possono scrivere sia in minuscolo sia in MAIUSCOLO
 (`<p>` e `<P>` sono equivalenti per il browser), ma la convenzione moderna
@@ -117,7 +119,7 @@ Analizziamo ogni parte:
 - `<head>` - contiene informazioni _sulla_ pagina che il browser
   utilizza ma che non vengono mostrati direttamente all'utente.
   Qui si trovano ad esempio il titolo della finestra o tab (`<title>`),
-  collegamenti ai file CSS (`<link>`) e blocchi di stile (`<style>`).
+  collegamenti ai file CSS (`<link>`) e blocchi di [stile](#css) (`<style>`).
 
 - `<body>` - contiene tutto il contenuto visibile della pagina: testi,
   immagini, link, tabelle e tutto quello che l'utente vede nel browser.
@@ -140,6 +142,8 @@ di diversa importanza. `<h1>` è il titolo principale, il più grande;
 In una pagina dovrebbe esserci un solo `<h1>`, quello principale.
 I titoli si usano in ordine gerarchico: un `<h3>` è una sezione dentro un `<h2>`,
 che a sua volta è una sezione dentro un `<h1>`.
+
+I titoli vengono generalmente inclusi nel `<body>`.
 
 ### Il paragrafo: `p`
 
@@ -169,8 +173,8 @@ Il tag `<hr>` (_horizontal rule_) inserisce una linea orizzontale di separazione
 ### Lista non ordinata: `ul`
 
 Una lista non ordinata (_unordered list_) mostra gli elementi con dei puntini,
-senza numerazione. Si usa il tag `<ul>` per la lista
-e il tag `<li>` (_list item_) per ogni elemento.
+senza numerazione. Si usa il tag `<ul>` per definire la lista
+e il tag `<li>` (_list item_) per specificare ogni elemento.
 
 ```html
 <ul>
@@ -217,6 +221,9 @@ Le tabelle in HTML si creano con più tag che lavorano insieme:
 - `<th>` (_table header_) - definisce una cella di intestazione (in grassetto e centrata)
 - `<td>` (_table data_) - definisce una cella normale con i dati
 
+Il contenuto di una tabella si scrive riga per riga. Per ogni riga,
+si formano le colonne scrivendo le celle, da sinistra a destra.
+
 ```html
 <table>
   <tr>
@@ -227,7 +234,7 @@ Le tabelle in HTML si creano con più tag che lavorano insieme:
   <tr>
     <td>Mario</td>
     <td>Rossi</td>
-    <td>8</td>
+    <td>8-</td>
   </tr>
   <tr>
     <td>Anna</td>
@@ -242,7 +249,7 @@ La struttura è:
 2. Le righe successive `<tr>` contengono i dati con `<td>`.
 
 Di default le tabelle HTML non hanno bordi visibili.
-Per aggiungere i bordi si usa il CSS, ad esempio la proprietà `border`.
+Per aggiungere i bordi si usa il [CSS](#css), ad esempio la proprietà `border`.
 
 ### Tag inline, es: `b`, `i`
 
@@ -262,6 +269,8 @@ Questa distinzione ha anche regole precise su dove i tag possono comparire:
   la dimensione del testo (per quello c'è il CSS).
 - I **tag block** vanno generalmente dentro `<body>` o dentro altri elementi block,
   mai direttamente dentro un elemento inline.
+
+Vediamo ora alcuni tag inline per marcare parti di testo.
 
 #### Grassetto: `b`
 
@@ -291,11 +300,11 @@ L'attributo fondamentale è `href` (_hypertext reference_), che indica l'indiriz
 della pagina di destinazione.
 
 ```html
-<p>Visita <a href="https://www.google.com">Google</a> cliccando qui.</p>
+<p>Apri <a href="https://www.google.com">Google</a> per cercare.</p>
 ```
 
 Il testo tra `<a>` e `</a>` è la parte cliccabile del link. Si può anche creare un link
-intorno a una immagine per renderla cliccabile, non per forza deve essere testuale.
+intorno a una immagine per renderla cliccabile: il link non per forza deve essere testuale.
 
 Il valore di `href` cambia a seconda della destinazione:
 
@@ -377,9 +386,11 @@ un bordo, una larghezza o qualsiasi altro stile all'intero gruppo di elementi.
 
 ### Come funziona il CSS
 
-CSS sta per _Cascading Style Sheets_, cioè _fogli di stile a cascata_.
+CSS sta per _Cascading Style Sheets_, cioè _fogli di stile in cascata_.
 Mentre l'HTML descrive la struttura della pagina, il CSS ne descrive
 l'aspetto visivo: colori, dimensioni, spaziature, tipi di carattere e molto altro.
+
+Il CSS è un linguaggio diverso dall'HTML e non contiene tag ma regole.
 
 Una regola CSS è formata da tre parti:
 
@@ -394,7 +405,7 @@ selettore {
 - La **proprietà** indica _quale aspetto_ si vuole modificare (es. `color`, `font-size`).
 - Il **valore** indica _come_ si vuole modificarlo (es. `red`, `16px`).
 
-Esempio: tutti i paragrafi (`<p>`) con testo rosso di dimensione 16 pixel:
+Esempio: rendi tutti i paragrafi (`<p>`) con testo rosso e dimensione 16 pixel:
 
 ```css
 p {
@@ -440,7 +451,8 @@ nel blocco `<head>`, all'interno del tag `<style>`:
 ```
 
 Questo metodo è comodo per piccole pagine, ma ha uno svantaggio:
-se il sito ha molte pagine, bisogna copiare il CSS in ognuna.
+se il sito ha molte pagine, bisogna copiare il CSS in ognuna e,
+quando lo si modifica, va modificato in ogni pagina.
 
 #### Con il tag `<link>` e un file esterno
 
@@ -462,7 +474,10 @@ tramite il tag `<link>` nel blocco `<head>`:
 </html>
 ```
 
-Il file `stile.css` nella stessa cartella conterrà direttamente le regole CSS,
+Il tag `<link>` deve necessariamente avere attributo `rel` con valore `stylesheet`
+e attributo `href` con il nome del file che contiene lo stile.
+
+Il file `stile.css` nella stessa cartella contiene direttamente le regole CSS,
 senza alcun tag `<style>` in quanto non siamo più nel file HTML e i tag in CSS non esistono:
 
 ```css
@@ -500,13 +515,14 @@ p {
   color: #333333;    /* tutti i paragrafi diventano grigio scuro */
 }
 
-h1 {
-  font-size: 36px;   /* tutti i titoli h1 diventano grandi */
+h1, h2 {
+  font-size: 36px;   /* tutti i titoli h1 e h2 diventano grandi */
 }
 ```
 
 È il selettore più generico: si usa quando si vuole dare uno stile uniforme
-a tutti gli elementi di un certo tipo.
+a tutti gli elementi di un certo tipo. Come nell'ultimo esempio, è possibile
+selezionare anche più di un tag, nell'esempio `h1` e `h2`.
 
 #### Selettore per classe (`.`)
 
@@ -528,9 +544,9 @@ Nel CSS si scrive con un punto `.` davanti al nome della classe.
 }
 ```
 
-Solo i paragrafi con `class="evidenziato"` avranno sfondo giallo e testo grassetto.
+Solo i paragrafi con attributo `class="evidenziato"` avranno sfondo giallo e testo grassetto.
 Lo stesso nome di classe può essere applicato a elementi di tipo diverso:
-un `<p>`, un `<h2>` e un `<div>` possono avere tutti `class="evidenziato"`.
+un `<p>`, un `<td>` e un `<div>` possono avere tutti `class="evidenziato"`.
 
 Un elemento può avere più classi contemporaneamente, separate da uno spazio:
 
@@ -562,17 +578,17 @@ Nel CSS si scrive con un cancelletto `#` davanti al nome dell'id.
 }
 ```
 
-La regola fondamentale è che ogni `id` deve essere unico nella pagina:
+La regola **fondamentale** è che ogni `id` deve essere unico nella pagina:
 non possono esserci due elementi con lo stesso valore di `id`.
 Questo lo distingue dalla classe, che invece può essere ripetuta su più elementi.
 
 #### Riepilogo
 
-| Tipo | Sintassi CSS | Attributo HTML | Quanti elementi seleziona |
-|------|-------------|----------------|--------------------------|
-| Tag | `p { }` | _(nessuno)_ | Tutti i `<p>` della pagina |
-| Classe | `.nome { }` | `class="nome"` | Tutti gli elementi con quella classe |
-| ID | `#nome { }` | `id="nome"` | Un solo elemento (univoco) |
+| Tipo   | Sintassi CSS | Attributo HTML | Quanti elementi seleziona            |
+|--------|--------------|----------------|--------------------------------------|
+| Tag    | `p { }`      | _(nessuno)_    | Tutti i `<p>` della pagina           |
+| Classe | `.nome { }`  | `class="nome"` | Tutti gli elementi con quella classe |
+| ID     | `#nome { }`  | `id="nome"`    | Un solo elemento (univoco)           |
 
 ## Esempi di stile CSS
 
@@ -603,15 +619,15 @@ Si usa la stessa notazione di `background-color`.
 
 ```css
 h1 {
-  color: #cc0000;       /* titoli in rosso scuro */
+  color: #cc0000;  /* titoli in rosso scuro */
 }
 
 p {
-  color: #333333;       /* paragrafi in grigio scuro */
+  color: #333333;  /* paragrafi in grigio scuro */
 }
 
 a {
-  color: #0066ff;       /* link in blu */
+  color: #0066ff;  /* link in blu */
 }
 ```
 
@@ -651,11 +667,11 @@ L'unità più comune è il **pixel** (`px`).
 
 ```css
 body {
-  font-size: 16px;      /* dimensione base del testo */
+  font-size: 16px;  /* dimensione base del testo */
 }
 
 h1 {
-  font-size: 36px;      /* titoli grandi */
+  font-size: 36px;  /* titoli grandi */
 }
 
 h2 {
@@ -663,7 +679,7 @@ h2 {
 }
 
 p {
-  font-size: 14px;      /* testo dei paragrafi un po' più piccolo */
+  font-size: 14px;  /* testo dei paragrafi un po' più piccolo */
 }
 ```
 

@@ -40,5 +40,5 @@ dell'indirizzo Informatico (2° anno), con il seguente programma:
 - [Pagine Web](web/index.md).
   - Linguaggio _HTML_.
   - Fogli di stile _CSS_.
-- Pagine web di esempio con codice corrispondente. 
+- Pagine web di esempio con codice corrispondente.
 - Proposte per le [verifiche](verifiche/index.md).
