@@ -2,7 +2,7 @@
 title: HTML + CSS
 parent: 2INF
 layout: page
-nav_order: 6
+nav_order: 7
 ---
 
 # Siti web in HTML + CSS
@@ -12,6 +12,30 @@ per scrivere pagine web. Non sono linguaggi _di programmazione_
 veri e propri, non è possibile implementare algoritmi con essi,
 ma vengono usati per descrivere la struttura della pagina ([HTML](#html))
 e lo stile ([CSS](#css)) di questa, cioè colori e impaginazione.
+
+1. TOC
+{: toc }
+
+## Il nostro editor
+
+Per scrivere pagine Web utilizziamo [spck Editor](https://spck.io/editor).
+Questo esiste sotto forma di sito web ma anche app per iPad o altri dispositivi: è un sistema semi-professionale.
+Per chi invece ha la possibilità di usare un computer, consiglio l'utilizzo di [Visual Studio Code](https://code.visualstudio.com/).
+
+![Creazione nuovo progetto](spck1.png)
+
+Un sito web è formato da più file [HTML](#html) e [CSS](#css) (e altri, ma noi ci limiteremo a questi 2 tipi).
+Creare un nuovo progetto da zero (_empty project_) come indicato in figura.
+
+Aggiungere il file principale, l'homepage, che deve chiamarsi `index.html`.
+Altre pagine possono chiamarsi come preferite, ma è bene che il nome dei file non contengano spazi.
+
+![Aggiungere file e vedere sito](spck2.png)
+
+Nell'esempio sono stati creati 4 file: `index.html`, `page2.html`, `page3.html` e `style.css`.
+
+Per creare un file premere il pulsante del file con l'icona `+` in alto.
+Per visualizzare il sito risultate, premere il pulsante `▶️` in alto a destra.
 
 ## Materiale didattico
 
@@ -23,9 +47,6 @@ e [CSS](https://www.w3schools.com/css/default.asp),
 ma anche molte altre tecnologie legate al web come [JavaScript](https://www.w3schools.com/js/default.asp)
 o tecnologie e linguaggi informatici come [Python](https://www.w3schools.com/python/default.asp)
 e [SQL](https://www.w3schools.com/sql/default.asp), per i database.
-
-1. TOC
-{: toc }
 
 ## HTML
 
