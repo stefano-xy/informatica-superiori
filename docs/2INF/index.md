@@ -35,10 +35,10 @@ dell'indirizzo Informatico (2° anno), con il seguente programma:
   - Indentazione in _Python_.
   - Definizione di funzioni.
   - Sequenze (`list`).
-- Diagrammi di esempio con codice _Python_ corrispondente.
-- [Esercitazioni](esercitazioni/index.md) con diagrammi a blocchi e in _Python_.
+- [Esempi](esempi/index.md) di problemi risolti con _Python_.
 - [Pagine Web](web/index.md).
   - Linguaggio _HTML_.
   - Fogli di stile _CSS_.
 - Pagine web di esempio con codice corrispondente.
+- [Esercitazioni](esercitazioni/index.md) con diagrammi a blocchi e in _Python_.
 - Proposte per le [verifiche](verifiche/index.md).

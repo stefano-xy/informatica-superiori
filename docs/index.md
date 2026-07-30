@@ -22,7 +22,7 @@ Siete i benvenuti a [contribuire](contrib.md) modificando e ampliando questo mat
 - [Codifiche](2INF/codifiche/index.md) ASCII, Unicode, immagini, audio e video.
 - Algebra booleana, condizioni. _(in via di pubblicazione)_
 - Algoritmi e programmi con [FlowRun](2INF/diagrammi/index.md).
-- Introduzione alla programmazione con _Python_ attraverso _FARE_ e _OnlineGDB_. _(in via di pubblicazione)_
+- Introduzione alla [programmazione](2INF/codice/index.md) con _Python_.
 - [Pagine web](2INF/web/index.md) con _HTML_ e _CSS_.
 - [Esempi](2INF/esempi/index.md) e [esercitazioni](2INF/esercitazioni/index.md) relative.
 - Proposte per le [verifiche](2INF/verifiche/index.md). _(in via di pubblicazione)_
